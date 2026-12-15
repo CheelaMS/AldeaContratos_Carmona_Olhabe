@@ -15,8 +15,9 @@ public class ContratoRecoleccion extends Contrato {
     }
 
     // ⛏ MISIÓN 2 · Constructor sobrecargado para contratos NUEVOS:
-    //   (String codigo, String descripcion, int unidades, int recompensaBase)
-    //   Debe llamar al constructor de 4 parámetros de la clase padre.
+    public ContratoRecoleccion(String codigo, String descripcion, int unidades, int recompensaBase) {
+        super(codigo, descripcion, unidades, recompensaBase);
+    }
 
     @Override
     public String getTipo() {
@@ -26,6 +27,6 @@ public class ContratoRecoleccion extends Contrato {
     // ⛏ MISIÓN 2 · Regla: recompensa base + 1 esmeralda por cada stack COMPLETO de 64 unidades.
     @Override
     public int calcularRecompensa() {
-        return 0; // PROVISIONAL: reemplaza por la regla de Recolección.
+    return getRecompensaBase() + getUnidades() / 64;
     }
 }

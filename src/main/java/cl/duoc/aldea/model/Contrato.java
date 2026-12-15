@@ -34,8 +34,12 @@ public abstract class Contrato {
             throw new IllegalArgumentException("La descripción admite hasta " + DESCRIPCION_MAX + " caracteres.");
         }
         // ⛏ MISIÓN 2 · Agrega AQUÍ dos validaciones más, iguales a las de arriba:
-       // if (unidades > UNIDADES_MIN || )
-        //   2) recompensaBase fuera de BASE_MIN..BASE_MAX   → "La recompensa base debe estar entre 1 y 64."
+        if (unidades < UNIDADES_MIN || unidades > UNIDADES_MAX){
+            throw  new IllegalArgumentException("Las unidades deben estar entre 1 y 2304.");
+        }
+        if(recompensaBase < BASE_MIN || recompensaBase > BASE_MAX){
+            throw  new IllegalArgumentException("La recompensa base debe estar entre 1 y 64.");
+        }
 
         this.id = id;
         this.codigo = codigo.trim().toUpperCase();      // "rec-001 " → "REC-001"
@@ -71,7 +75,12 @@ public abstract class Contrato {
     //   Si ya estaba completado: IllegalStateException("El contrato <CÓDIGO> ya está completado.")
     //   Si no: cambia el estado a completado.
     public void marcarCompletado() {
-        throw new UnsupportedOperationException("MISIÓN 2 pendiente: marcarCompletado()");
+        if (completado){
+            throw new IllegalStateException("El contrato " + codigo + " ya está completado.");
+        }
+        else
+            completado = true;
+
     }
 
     // Cada subclase responde con su propio tipo y su propia regla de esmeraldas.
