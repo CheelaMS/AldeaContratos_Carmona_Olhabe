@@ -35,6 +35,7 @@
             <HBox spacing="8">
                 <Button text="Registrar" onAction="#registrar" styleClass="btn-esmeralda" defaultButton="true"/>
                 <Button text="Limpiar" onAction="#limpiar" styleClass="btn-piedra"/>
+
             </HBox>
             <Label wrapText="true" styleClass="ayuda"
                    text="Recolección: base + 1 por cada 64 unidades.&#10;Construcción: base + 3 por cada 100 bloques; +10 si son 1000 o más."/>
@@ -51,6 +52,7 @@
                 <TextField fx:id="filtro" promptText="Buscar por código, descripción o tipo" prefWidth="260"/>
                 <!-- ⛏ MISIÓN 5 · Agrega AQUÍ un Button con text="Completar contrato",
                      onAction="#completar" y styleClass="btn-oro" -->
+                <Button text="Completar contrato" onAction="#completar" styleClass="btn-oro"/>
             </HBox>
             <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
                 <columns>

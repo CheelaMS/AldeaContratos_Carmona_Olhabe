@@ -99,22 +99,53 @@ public class AldeaController {
             return;
         }
         // ⛏ MISIÓN 5 · Completa aquí (ver la guía, paso a paso):
-        //   try {
-        //     1) convierte unidades y recompensaBase con Integer.parseInt(... .trim())
+        String tipoElegido = tipo.getSelectionModel().getSelectedItem();
+        String cod= codigo.getText();
+        String desc=descripcion.getText();
+
+
+        try {
+            //     1) convierte unidades y recompensaBase con Integer.parseInt(... .trim())
+            int u =Integer.parseInt(unidades.getText().trim());
+            int b=Integer.parseInt(recompensaBase.getText().trim());
+
+
+
+
         //     2) crea el contrato con crearContrato(...)
-        //     3) repositorio.registrar(nuevo);  limpiar();
-        //     4) mostrarExito("Contrato " + código + " registrado. Al completarlo paga " + esmeraldas + " esmeraldas.");
-        //   } catch (NumberFormatException e)   → "Unidades y recompensa base deben ser números enteros."
-        //     catch (IllegalArgumentException e) → mostrarError(e.getMessage())
-        //     catch (PersistenciaException e)    → mostrarError(e.getMessage())
-        mostrarInfo("MISIÓN 5 pendiente: registrar()");   // PROVISIONAL (bórrala)
+            Contrato nuevo = crearContrato(tipoElegido,cod,desc,u,b);
+            //     3) repositorio.registrar(nuevo);  limpiar();
+            repositorio.registrar(nuevo);
+            limpiar();
+            //     4) mostrarExito("Contrato " + código + " registrado. Al completarlo paga " + esmeraldas + " esmeraldas.");
+            mostrarExito("Contrato " + nuevo.getCodigo() + " registrado. Al completarlo paga " + nuevo.calcularRecompensa() + " esmeraldas.");
+
+
+
+        } catch (NumberFormatException e){
+            mostrarError("Unidades y recompensa base deben ser números enteros.");
+        }
+        catch (IllegalArgumentException e) {
+            mostrarError(e.getMessage());}
+        catch (PersistenciaException e)
+        {mostrarError(e.getMessage());}
         actualizarResumen();
+
+
+
+
+
     }
 
     // ⛏ MISIÓN 5 · Si el tipo es RECOLECCION devuelve un ContratoRecoleccion; si no, un ContratoConstruccion.
     //   Usa el constructor de 4 parámetros que hiciste en la Misión 2.
     private Contrato crearContrato(String tipoElegido, String cod, String desc, int u, int b) {
-        throw new UnsupportedOperationException("MISIÓN 5 pendiente: crearContrato()");
+
+        if (tipoElegido.equals(ContratoRecoleccion.TIPO)){
+            return new ContratoRecoleccion(cod, desc, u, b);
+        }else{
+            return new ContratoConstruccion(cod,desc, u, b);
+        }
     }
 
     // ⛏ MISIÓN 5 · Botón "Completar contrato" (lo agregas al FXML).
@@ -124,7 +155,20 @@ public class AldeaController {
     //   Captura IllegalStateException y PersistenciaException. Al final: actualizarResumen().
     @FXML
     private void completar() {
-        mostrarInfo("MISIÓN 5 pendiente: completar()");   // PROVISIONAL (bórrala)
+        Contrato sel = tabla.getSelectionModel().getSelectedItem();
+        if (sel == null){
+            mostrarError("Selecciona un contrato de la tabla.");
+            return;
+        }
+        try {
+            repositorio.completar(sel);
+            mostrarExito("Contrato Completado");
+        }catch (IllegalArgumentException e) {
+            mostrarError(e.getMessage());
+        } catch (PersistenciaException e) {
+            mostrarError(e.getMessage());}
+        actualizarResumen();
+
     }
 
     @FXML
