@@ -2,6 +2,9 @@ package cl.duoc.aldea.dao;
 
 import cl.duoc.aldea.config.ConexionBD;
 import cl.duoc.aldea.model.Contrato;
+import cl.duoc.aldea.model.ContratoConstruccion;
+import cl.duoc.aldea.model.ContratoRecoleccion;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -19,6 +22,7 @@ public class ContratoMySQLDAO implements ContratoDAO {
     private static final String SQL_LISTAR =
             "SELECT id, codigo, descripcion, tipo, unidades, recompensa_base, completado "
             + "FROM contratos ORDER BY id";
+
 
     // ✔ EJEMPLO ENTREGADO: lee todas las filas y crea un objeto por fila.
     @Override
@@ -40,20 +44,80 @@ public class ContratoMySQLDAO implements ContratoDAO {
     //   con 6 marcadores "?". Asigna cada "?" en orden y verifica que executeUpdate() devuelva 1.
     @Override
     public void guardar(Contrato contrato) {
-        throw new UnsupportedOperationException("MISIÓN 3 pendiente: ContratoMySQLDAO.guardar()");
-    }
+        String sql = "INSERT INTO contratos (codigo, descripcion, tipo, unidades, recompensa_base, completado) VALUES(?,?,?,?,?,?)";
+        if (contrato.getId() != 0){
+            sql = "UPDATE contratos SET codigo=?,descripcion=?,tipo=?,unidades=?, recompensa_base=?, completado=? WHERE id=?";
+        }
+        try(Connection cn = ConexionBD.obtenerConexion(); PreparedStatement ps= cn.prepareStatement(sql)){
+            ps.setString (1, contrato.getCodigo());
+            ps.setString(2, contrato.getDescripcion());
+            ps.setString(3, contrato.getTipo());
+            ps.setInt(4, contrato.getUnidades());
+            ps.setInt(5,contrato.getRecompensaBase());
+            ps.setBoolean(6, contrato.isCompletado());
+
+            if(contrato.getId() !=0){
+                ps.setInt(7,contrato.getId());}
+
+            int filas = ps.executeUpdate();
+            if (filas == 0){
+                throw new PersistenciaException("Error de guardado: no se encontro contrato");
+            }
+
+        }catch (SQLException e){
+            throw new RuntimeException("Error al guardar: "+ e.getMessage(), e);
+        }
+
+        }
 
     // ⛏ MISIÓN 3 · UPDATE que pone completado = TRUE para ese id, SOLO si estaba pendiente.
     //   Si afecta 0 filas → PersistenciaException("El contrato no existe o ya estaba completado.")
     @Override
     public void completar(int id) {
-        throw new UnsupportedOperationException("MISIÓN 3 pendiente: ContratoMySQLDAO.completar()");
+        String sql= "UPDATE contratos SET completado = TRUE WHERE id = ? AND completado = FALSE";
+
+        try (Connection cn = ConexionBD.obtenerConexion();
+             PreparedStatement ps = cn.prepareStatement(
+                     sql)) {
+
+
+            ps.setInt(1, id);
+
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException("El contrato no existe o ya estaba completado.");
+            }
+
+            // Si MySQL falla, propagamos un mensaje hacia el Controller.
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al completar: " + e.getMessage(), e);
+        }
     }
 
     // ⛏ MISIÓN 3 · Lee las 7 columnas de la fila actual y devuelve
     //   new ContratoRecoleccion(...) o new ContratoConstruccion(...) según la columna "tipo"
     //   (usa el constructor de 6 parámetros). Tipo desconocido → PersistenciaException.
     private Contrato crearDesdeFila(ResultSet rs) throws SQLException {
-        throw new UnsupportedOperationException("MISIÓN 3 pendiente: crearDesdeFila()");
+
+        String tipo = rs.getString("tipo");
+        int id = rs.getInt("id");
+        String codigo = rs.getString("codigo");
+        String descripcion = rs.getString("descripcion");
+        int unidades = rs.getInt("unidades");
+        int recompensaBase = rs.getInt("recompensa_base");
+        boolean completado = rs.getBoolean("completado");
+
+        if (tipo.equals("CONSTRUCCION")){
+            return new ContratoConstruccion(id,codigo,descripcion,unidades,recompensaBase,completado);
+        }else if(tipo.equals("RECOLECCION")){
+            return new ContratoRecoleccion(id,codigo,descripcion,unidades,recompensaBase,completado);
+        }else{
+            throw new PersistenciaException("Tipo desconocido: " + tipo);
+        }
+
+
+
     }
+
+
 }

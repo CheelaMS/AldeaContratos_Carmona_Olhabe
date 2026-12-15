@@ -12,7 +12,7 @@ import java.sql.SQLException;
 public final class ConexionBD {
 
     private static final String HOST = "localhost";
-    private static final int PUERTO = 3306;
+    private static final int PUERTO = 4406;
     private static final String BASE_DATOS = "aldea_eft";
     private static final String USUARIO = "root";
     private static final String CLAVE = "";
