@@ -126,7 +126,7 @@ public class AldeaController {
             mostrarError("Unidades y recompensa base deben ser números enteros.");
         }
         catch (IllegalArgumentException e) {
-            mostrarError(e.getMessage());}
+            mostrarError("Error:" +e.getMessage());}
         catch (PersistenciaException e)
         {mostrarError(e.getMessage());}
         actualizarResumen();
@@ -164,7 +164,7 @@ public class AldeaController {
             repositorio.completar(sel);
             mostrarExito("Contrato Completado");
         }catch (IllegalArgumentException e) {
-            mostrarError(e.getMessage());
+            mostrarError("Error:" + e.getMessage());
         } catch (PersistenciaException e) {
             mostrarError(e.getMessage());}
         actualizarResumen();
