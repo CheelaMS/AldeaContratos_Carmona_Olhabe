@@ -1,0 +1,10 @@
+# Compilación y dependencias (no se entregan)
+target/
+*.class
+# IntelliJ (archivos personales)
+.idea/workspace.xml
+.idea/shelf/
+.idea/usage.statistics.xml
+# Sistema
+.DS_Store
+Thumbs.db

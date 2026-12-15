@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Vista principal (una sola ventana). La lógica vive en AldeaController. -->
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.aldea.controller.AldeaController"
+            styleClass="raiz">
+
+    <!-- Cabecera -->
+    <top>
+        <VBox styleClass="cabecera" spacing="2">
+            <Label text="MINECR·EFT  ·  CONTRATOS DE LA ALDEA" styleClass="titulo"/>
+            <Label text="Dungeons II · Brave Haven: contratos para fortificar el campamento de héroes" styleClass="subtitulo"/>
+        </VBox>
+    </top>
+
+    <!-- Formulario de registro -->
+    <left>
+        <VBox styleClass="panel" spacing="10" prefWidth="300">
+            <BorderPane.margin><Insets top="14" right="0" bottom="14" left="16"/></BorderPane.margin>
+            <Label text="NUEVO CONTRATO" styleClass="panel-titulo"/>
+            <Label text="Tipo" styleClass="etiqueta"/>
+            <ComboBox fx:id="tipo" promptText="RECOLECCION o CONSTRUCCION" maxWidth="Infinity"/>
+            <Label text="Código (máx. 10)" styleClass="etiqueta"/>
+            <TextField fx:id="codigo" promptText="REC-001"/>
+            <Label text="Descripción (máx. 60)" styleClass="etiqueta"/>
+            <TextField fx:id="descripcion" promptText="Talar troncos de roble"/>
+            <Label text="Unidades (1 a 2304)" styleClass="etiqueta"/>
+            <TextField fx:id="unidades" promptText="128"/>
+            <Label text="Esmeraldas base (1 a 64)" styleClass="etiqueta"/>
+            <TextField fx:id="recompensaBase" promptText="10"/>
+            <HBox spacing="8">
+                <Button text="Registrar" onAction="#registrar" styleClass="btn-esmeralda" defaultButton="true"/>
+                <Button text="Limpiar" onAction="#limpiar" styleClass="btn-piedra"/>
+            </HBox>
+            <Label wrapText="true" styleClass="ayuda"
+                   text="Recolección: base + 1 por cada 64 unidades.&#10;Construcción: base + 3 por cada 100 bloques; +10 si son 1000 o más."/>
+        </VBox>
+    </left>
+
+    <!-- Tabla de contratos -->
+    <center>
+        <VBox styleClass="panel" spacing="10">
+            <BorderPane.margin><Insets top="14" right="16" bottom="14" left="14"/></BorderPane.margin>
+            <HBox spacing="10" styleClass="barra">
+                <Label text="CONTRATOS DE LA ALDEA" styleClass="panel-titulo"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="filtro" promptText="Buscar por código, descripción o tipo" prefWidth="260"/>
+                <!-- ⛏ MISIÓN 5 · Agrega AQUÍ un Button con text="Completar contrato",
+                     onAction="#completar" y styleClass="btn-oro" -->
+            </HBox>
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
+                    <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="220"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="120"/>
+                    <TableColumn fx:id="colUnidades" text="Unidades" prefWidth="80"/>
+                    <TableColumn fx:id="colRecompensa" text="Esmeraldas" prefWidth="95"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="105"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- Resumen y mensajes -->
+    <bottom>
+        <VBox styleClass="pie" spacing="6">
+            <Label fx:id="resumen" styleClass="resumen"/>
+            <Label fx:id="mensaje" wrapText="true" styleClass="mensaje"/>
+        </VBox>
+    </bottom>
+</BorderPane>

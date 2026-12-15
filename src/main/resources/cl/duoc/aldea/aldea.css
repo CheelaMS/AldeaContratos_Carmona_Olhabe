@@ -1,0 +1,84 @@
+/* =========================================================
+   MINECR·EFT · Estilos de bloques (entregado en la base)
+   ========================================================= */
+.raiz {
+    -fx-background-color: linear-gradient(to bottom, #78b8f0 0%, #a9d7ff 38%, #5d9b3a 38.2%, #4a7d2c 46%, #7a5232 46.2%, #5e3d24 100%);
+    -fx-font-family: "Verdana";
+    -fx-font-size: 13px;
+}
+.cabecera {
+    -fx-background-color: rgba(30, 22, 14, 0.82);
+    -fx-padding: 14 20 12 20;
+    -fx-border-color: transparent transparent #2fd47b transparent;
+    -fx-border-width: 0 0 4 0;
+}
+.titulo {
+    -fx-font-family: "Courier New";
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(one-pass-box, #3b2a17, 0, 0, 3, 3);
+}
+.subtitulo { -fx-text-fill: #b8f5cf; }
+.panel {
+    -fx-background-color: #c6c6c6;
+    -fx-padding: 14;
+    -fx-border-color: #ffffff #555555 #555555 #ffffff;
+    -fx-border-width: 3;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 14, 0.2, 0, 4);
+}
+.panel-titulo {
+    -fx-font-family: "Courier New";
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-text-fill: #3f3f3f;
+}
+.etiqueta { -fx-text-fill: #3a3a3a; -fx-font-weight: bold; -fx-font-size: 12px; }
+.ayuda { -fx-text-fill: #4a4a4a; -fx-font-size: 11.5px; -fx-padding: 8 0 0 0; }
+.text-field, .combo-box {
+    -fx-background-color: #1e1e1e;
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #8a8a8a;
+    -fx-background-radius: 0;
+    -fx-border-color: #8b8b8b;
+    -fx-border-width: 2;
+}
+.combo-box .list-cell { -fx-text-fill: #ffffff; -fx-background-color: transparent; }
+.combo-box-popup .list-view .list-cell { -fx-text-fill: #1e1e1e; -fx-background-color: #ffffff; }
+.combo-box-popup .list-view .list-cell:hover { -fx-background-color: #b8f5cf; }
+.button {
+    -fx-background-radius: 0;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+    -fx-border-width: 3;
+}
+.btn-esmeralda { -fx-background-color: #17a858; -fx-text-fill: #ffffff; -fx-border-color: #6ff0a8 #0b5e30 #0b5e30 #6ff0a8; }
+.btn-oro       { -fx-background-color: #e0a820; -fx-text-fill: #2a1d00; -fx-border-color: #ffe38a #8a6200 #8a6200 #ffe38a; }
+.btn-piedra    { -fx-background-color: #8b8b8b; -fx-text-fill: #ffffff; -fx-border-color: #c9c9c9 #4f4f4f #4f4f4f #c9c9c9; }
+.button:hover  { -fx-opacity: 0.88; }
+.table-view {
+    -fx-background-color: #1e1e1e;
+    -fx-border-color: #555555;
+    -fx-border-width: 2;
+}
+.table-view .column-header, .table-view .column-header-background, .table-view .filler {
+    -fx-background-color: #6b4a2b;
+}
+.table-view .column-header .label { -fx-text-fill: #ffe9c2; -fx-font-weight: bold; }
+.table-row-cell { -fx-background-color: #2b2b2b; -fx-text-background-color: #f2f2f2; }
+.table-row-cell:odd { -fx-background-color: #333333; }
+.table-row-cell:selected { -fx-background-color: #17a858; }
+.table-row-cell.fila-completada { -fx-background-color: #1f4d33; }
+.table-row-cell.fila-completada:selected { -fx-background-color: #2fd47b; }
+.pie {
+    -fx-background-color: rgba(30, 22, 14, 0.88);
+    -fx-padding: 10 20 12 20;
+    -fx-border-color: #2fd47b transparent transparent transparent;
+    -fx-border-width: 3 0 0 0;
+}
+.resumen { -fx-text-fill: #7dffb2; -fx-font-family: "Courier New"; -fx-font-weight: bold; -fx-font-size: 14px; }
+.mensaje { -fx-text-fill: #ffffff; -fx-font-size: 13px; }
+.msg-error { -fx-text-fill: #ff7b72; }
+.msg-ok    { -fx-text-fill: #7dffb2; }
+.msg-info  { -fx-text-fill: #ffe38a; }

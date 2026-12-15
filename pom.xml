@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>cl.duoc</groupId>
+    <artifactId>aldea-contratos</artifactId>
+    <version>1.0.0</version>
+    <name>MinecrEFT · Contratos de la Aldea</name>
+    <description>EFT DSY1102 · JavaFX + FXML + MVC + DAO/Repository + MySQL</description>
+
+    <!-- Integrantes de la pareja (MISIÓN 0): nombre y correo institucional. -->
+    <developers>
+        <developer>
+            <name>MISIÓN 0 · Nombre Apellido del integrante 1</name>
+        </developer>
+        <developer>
+            <name>MISIÓN 0 · Nombre Apellido del integrante 2</name>
+        </developer>
+    </developers>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <javafx.version>21.0.6</javafx.version>
+    </properties>
+
+    <dependencies>
+        <!-- JavaFX: controles de interfaz (botones, campos, tablas). -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <!-- JavaFX: carga de vistas FXML. -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <!-- ==================================================================
+             MISIÓN 1 · Agrega AQUÍ la dependencia del conector JDBC de MySQL
+             (mysql-connector-j 8.4.0). Luego recarga Maven (ícono "m" ⟳).
+             ================================================================== -->
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+            <!-- Ejecutar con: mvn clean javafx:run -->
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>cl.duoc.aldea/cl.duoc.aldea.App</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
