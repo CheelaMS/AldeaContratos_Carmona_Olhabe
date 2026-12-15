@@ -34,7 +34,7 @@ public abstract class Contrato {
             throw new IllegalArgumentException("La descripción admite hasta " + DESCRIPCION_MAX + " caracteres.");
         }
         // ⛏ MISIÓN 2 · Agrega AQUÍ dos validaciones más, iguales a las de arriba:
-        //   1) unidades fuera de UNIDADES_MIN..UNIDADES_MAX → "Las unidades deben estar entre 1 y 2304."
+       // if (unidades > UNIDADES_MIN || )
         //   2) recompensaBase fuera de BASE_MIN..BASE_MAX   → "La recompensa base debe estar entre 1 y 64."
 
         this.id = id;

@@ -4,7 +4,7 @@ module cl.duoc.aldea {
     requires javafx.fxml;       // carga de vistas FXML
     requires java.sql;          // JDBC (Connection, PreparedStatement, ResultSet)
     // MISIÓN 1 · agrega aquí el "requires" del driver MySQL (ver guía)
-
+    requires mysql.connector.j;
     // FXML necesita entrar por reflexión al Controller (@FXML privados).
     opens cl.duoc.aldea.controller to javafx.fxml;
     // TableView (PropertyValueFactory) lee los getters del modelo por reflexión.
